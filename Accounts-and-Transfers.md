@@ -1,6 +1,6 @@
 TigerBeetle uses small, fixed-size data structures to represent accounts and transfers. While accounts are mutable (balances need to be updated) their flags should not be changed after account creation. Transfers are always immutable.
 
-## Account Flags
+## Account flags
 
 | Flag                             | Type        | Description |
 | -----------                      | ----------- | ----------- |
@@ -12,7 +12,7 @@ When the `linked` flag is specified, it links an event with the next event in th
 
 `debits_must_not_exceed_credits` and `credits_must_not_exceed_debits` are two flags that define net balance limits. These two flags are mutually exclusive and cannot both be set as true. If you set `debits_must_not_exceed_credits` then the net credit balance must always exceed the net debit balance. Specifically, this means that the sum of posted credits must be greater than the combined total of posted debits plus pending debits. Pending credits are not considered in this equation because pending transactions run the risk of timing out or becoming void. Likewise, if you set `credits_must_not_exceed_debits` then posted debits must be greater than posted credits plus pending credits.
 
-## Transfer Flags
+## Transfer flags
 
 | Flag                 | Type        | Description |
 | -----------          | ----------- | ----------- |
@@ -48,4 +48,4 @@ Examples:
 - In XRP, `0.000001 XRP = 1 drop`, so `1 XRP` is represented as `1000000`.
 - The other direction works as well. If the smallest useful unit of a currency is `10,000,000 ¤`, then that can be scaled down to `1` in TigerBeetle. The 64-bit representation defines the precision, but not the scale.
 
-Each `Account` and `Transfer` should be tagged with a `ledger` value that corresponds to a currency. Distinct `ledger` values represent distinct currencies. TigerBeetle does not permit transfers between accounts with mismatched `ledger`s.
+Each `Account` and `Transfer` should be tagged with a `ledger` value that corresponds to a currency. Distinct `ledger` values represent distinct currencies. TigerBeetle does not permit transfers between accounts with mismatched `ledgers`.
